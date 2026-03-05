@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cupboard Designer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Cupboard Designer</h1>
+      <div id="room-info">Room: 4000 × 3000mm &nbsp;|&nbsp; Wall: 2700mm usable (820mm door left)</div>
+    </header>
+
+    <div id="main">
+      <!-- Toolbar -->
+      <aside id="toolbar">
+        <section class="tool-section">
+          <h3>Tools</h3>
+          <button id="tool-select"   class="tool-btn active" title="Select / Move">&#9654; Select</button>
+          <button id="tool-shelf"    class="tool-btn" title="Add horizontal shelf">&#9135; Add Shelf</button>
+          <button id="tool-vbreak"   class="tool-btn" title="Add vertical divider">&#9998; Add Divider</button>
+          <button id="tool-door"     class="tool-btn" title="Add cupboard door">&#9645; Add Door</button>
+          <button id="tool-delete"   class="tool-btn danger" title="Delete selected element">&#10005; Delete</button>
+        </section>
+
+        <section class="tool-section">
+          <h3>Shelf Options</h3>
+          <label>Height from floor (mm)
+            <input type="number" id="shelf-height" value="900" min="100" max="2700" step="10" />
+          </label>
+          <label>Thickness: 16mm (fixed)</label>
+        </section>
+
+        <section class="tool-section">
+          <h3>Divider Options</h3>
+          <label>Position from left (mm)
+            <input type="number" id="vbreak-pos" value="600" min="100" max="2700" step="10" />
+          </label>
+        </section>
+
+        <section class="tool-section">
+          <h3>Section Colour</h3>
+          <p class="hint">Click a wall section then pick a colour</p>
+          <div id="colour-swatches">
+            <button class="swatch" style="background:#ffffff" data-colour="#ffffff" title="White"></button>
+            <button class="swatch" style="background:#f5f0e8" data-colour="#f5f0e8" title="Cream"></button>
+            <button class="swatch" style="background:#d4e8d4" data-colour="#d4e8d4" title="Sage"></button>
+            <button class="swatch" style="background:#cce0f0" data-colour="#cce0f0" title="Sky"></button>
+            <button class="swatch" style="background:#f0d4d4" data-colour="#f0d4d4" title="Rose"></button>
+            <button class="swatch" style="background:#e8d4f0" data-colour="#e8d4f0" title="Lavender"></button>
+            <button class="swatch" style="background:#f0e8d4" data-colour="#f0e8d4" title="Peach"></button>
+            <button class="swatch" style="background:#c8dcc8" data-colour="#c8dcc8" title="Mint"></button>
+            <button class="swatch" style="background:#b0c4de" data-colour="#b0c4de" title="Steel Blue"></button>
+            <button class="swatch" style="background:#deb887" data-colour="#deb887" title="Burlywood"></button>
+            <button class="swatch" style="background:#708090" data-colour="#708090" title="Slate"></button>
+            <button class="swatch" style="background:#2f4f4f" data-colour="#2f4f4f" title="Dark Teal"></button>
+          </div>
+          <label style="margin-top:8px">Custom colour
+            <input type="color" id="custom-colour" value="#ffffff" />
+          </label>
+          <button id="apply-colour" class="action-btn">Apply to Section</button>
+          <button id="clear-colour" class="action-btn">Clear Colour</button>
+        </section>
+
+        <section class="tool-section">
+          <h3>Actions</h3>
+          <button id="btn-reset" class="action-btn danger">Reset Design</button>
+        </section>
+      </aside>
+
+      <!-- Canvas area -->
+      <div id="canvas-wrap">
+        <canvas id="design-canvas"></canvas>
+        <div id="canvas-hint">Click in the cupboard area to place elements</div>
+      </div>
+
+      <!-- Materials panel -->
+      <aside id="materials">
+        <h3>Materials</h3>
+        <div id="mat-summary"></div>
+        <h3 style="margin-top:16px">Design Summary</h3>
+        <div id="design-summary"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="designer.js"></script>
+</body>
+</html>
